@@ -1,0 +1,15 @@
+---
+# handlers file for nginx
+- name: Restart Start Nginx Service
+  service:
+    name: nginx
+    state: restarted
+    enabled: true
+  tags:
+  - install
+  - start
+- name: Wait for port 80 to become avaiable
+  wait_for:
+    port: 80
+    delay: 10
+    timeout: 30
